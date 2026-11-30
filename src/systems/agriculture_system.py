@@ -702,7 +702,7 @@ class FertilizeManager:
     def calculate_field_total_fertilizer_need(self, field, foods_file):
         field_total_fertilizer_need = 0
         for crop in field["crops"]:
-           field_total_fertilizer_need += self.calculate_fertilizer_needed(crop, foods_file)
+            field_total_fertilizer_need += self.calculate_fertilizer_needed(crop, foods_file)
         
         return field_total_fertilizer_need
 
@@ -716,7 +716,7 @@ class FertilizeManager:
     
     
     
-    def calculate_required_fertilizer (self, field, foods_file):
+    def calculate_required_fertilizer(self, field, foods_file):
         field_total_fertilizer_need = self.calculate_field_total_fertilizer_need(field, foods_file)
         return field_total_fertilizer_need*(100-field["fertility"])/100
     
