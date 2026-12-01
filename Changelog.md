@@ -1,5 +1,17 @@
 # Changelog
 
+## [Unreleased]
+
+## [0.2.1] - 2026-12-01
+### Added
+- `FertilizeManager` with single-field and all-fields fertilization flow
+- Hourly fertilization simulation with progress bar, energy consumption/refund and stock tracking
+- `fertilizer_need` values for all crops in `foods.json`, fertilization constants in `config.py`, and `fertilizer` storage in `save_system.json`
+
+### Fixed
+- Irrigation `field_menu` return handling in `AgricultureController`
+- Unused imports in `agriculture_system.py` and PEP 8 style issues in `FertilizeManager`
+
 ## [0.2.0] - 2026-11-09
 ### Added
 - `main.py` entry point with a main menu to start agriculture and eating systems
