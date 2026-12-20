@@ -114,12 +114,14 @@ class PlantManager:
         crops=save_file["fields"][field_index]["crops"]
         growth_time=foods_file[plant_key]["growth_day"]
         new_crop = {
-        "food": plant_key,
-        "amount": amount,
-        "plant_time": growth_time,
-        "elapsed_days": 0,
-        "ready":0,
-        "hp": 100}
+            "food": plant_key,
+            "amount": amount,
+            "plant_time": growth_time,
+            "elapsed_days": 0,
+            "ready": 0,
+            "hp": 100,
+            "planted_time": save_file["time_system"]["time"]
+        }
         crops.append(new_crop)
         self.save_manager.save_file(config.SAVE_PATH,save_file)
 
