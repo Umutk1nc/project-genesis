@@ -1,14 +1,14 @@
 {
     "save_version": 2,
     "time_system": {
-        "time": 76,
-        "day_loop": "Night"
+        "time": 84,
+        "day_loop": "Afternoon"
     },
     "player_condition": {
         "health": 100,
         "oxygen": 100,
         "satiety": 75,
-        "energy": 95,
+        "energy": 15,
         "morale": 38,
         "water": 20,
         "location": "central_base",
@@ -161,8 +161,8 @@
             "current": 400
         },
         "clean_water": {
-            "capacity": 100,
-            "current": 44
+            "capacity": 200,
+            "current": 104.0
         },
         "fertilizer": {
             "capacity": 1000,
@@ -336,7 +336,7 @@
         },
         {
             "capacity": 30,
-            "water": 50,
+            "water": 90.0,
             "fertility": 100,
             "temperature": 24,
             "crops": [
