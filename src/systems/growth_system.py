@@ -1,5 +1,3 @@
-import math
-
 import helpers
 import config
 
@@ -9,19 +7,28 @@ class GrowthManager:
         self.save_manager=helpers.SaveManager()
         self.foods_file=self.save_manager.read_file(config.FOODS_PATH)
 
-    def update_crops(self):
-        ...
+    def update_crops(self,save_file):
+        current_time=save_file["time_system"]["time"]
+        for field_index,field in enumerate(save_file["fields"]):
+            for crop in field["crops"]:
+                if self.is_crop_day_passed(crop,current_time):
+                    self.grow_crop(crop,field_index)
 
 
     def is_crop_day_passed(self,crop,current_time):
-        crop_planted_time=current_time-crop["plant_time"]
+        crop_planted_time=current_time-crop.get("planted_time", 0)
         if crop_planted_time>0 and crop_planted_time%config.DAY_PERIOD==0:
             return True
         return False
 
 
-    def grow_crop(self):
-        ...
+    def grow_crop(self,crop,field_index):
+        crop["elapsed_days"]+=1
+        newly_ready=self.calculate_newly_ready(crop)
+        if newly_ready>0:
+            crop["ready"]+=newly_ready
+            name=self.general.food_finder(crop["food"],"name",self.foods_file)
+            print(f"🌱 Field {field_index}: {newly_ready} {name} became ready to harvest!")
 
 
     def calculate_newly_ready(self,crop):
@@ -31,8 +38,6 @@ class GrowthManager:
         unripe=crop["amount"]-crop["ready"]
         if unripe<=0 or crop["elapsed_days"]<min_growth_time:
             return 0
-        elif   crop["elapsed_days"]>=max_growth_time:
-            return unripe
         else:  
             progress= (crop["elapsed_days"]-min_growth_time)/(max_growth_time-min_growth_time)# deviation*2
             progress=self.general.limit_value(progress,0,1)
