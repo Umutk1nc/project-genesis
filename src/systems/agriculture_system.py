@@ -62,10 +62,10 @@ class FieldManager:
             name=self.general.food_finder(food_key,"name",foods_file)
             amount=crop["amount"]
             elapsed_days=crop["elapsed_days"]
-            plant_time=crop["plant_time"]
+            growth_time=crop["growth_time"]
             ready=crop["ready"]
             hp=crop["hp"]
-            field_data.append([name,amount,f"{elapsed_days}/{plant_time}",ready,hp])
+            field_data.append([name,amount,f"{elapsed_days}/{growth_time}",ready,hp])
         title=["Plant","Amount","Growth","Ready","HP"]
         self.table.show_table(field_data,title)
 
@@ -116,11 +116,11 @@ class PlantManager:
         new_crop = {
             "food": plant_key,
             "amount": amount,
-            "plant_time": growth_time,
+            "growth_time": growth_time,
             "elapsed_days": 0,
             "ready": 0,
             "hp": 100,
-            "planted_time": save_file["time_system"]["time"]
+            "planted_time": {"day": save_file["time_system"]["day"], "hour": save_file["time_system"]["hour"]}
         }
         crops.append(new_crop)
         self.save_manager.save_file(config.SAVE_PATH,save_file)
@@ -185,9 +185,9 @@ class HarvestManager:
         for i in range(amount):
             ...
         
-    def calculate_growth_amount(self,elapsed_days,plant_time,deviation,amount):
-        max_growth_day=plant_time+deviation
-        min_growth_day=plant_time-deviation
+    def calculate_growth_amount(self,elapsed_days,growth_time,deviation,amount):
+        max_growth_day=growth_time+deviation
+        min_growth_day=growth_time-deviation
         if elapsed_days<min_growth_day:
             return 0
         elif elapsed_days>=max_growth_day:
@@ -205,8 +205,8 @@ class HarvestManager:
             crops=field["crops"]
             for crop in crops:
                 deviation=foods_file[crop["food"]]["deviation"]
-                max_growth_day=crop["plant_time"]+deviation
-                min_growth_day=crop["plant_time"]-deviation
+                max_growth_day=crop["growth_time"]+deviation
+                min_growth_day=crop["growth_time"]-deviation
                 
                 if crop["elapsed_days"]<min_growth_day:
                     continue
@@ -226,13 +226,13 @@ class HarvestManager:
             name=foods_file[key]["name"]
             amount=crop["amount"]
             elapsed_days=crop["elapsed_days"]
-            plant_time=crop["plant_time"]
+            growth_time=crop["growth_time"]
             deviation=foods_file[key]["deviation"]
             ready=crop["ready"]
             
             #Show new system and write to json new variables
             #I IGNORE THIS BECAUSE THE CALCULATE MUST BE IN TIME SYSTEM
-            #self.CalculateGrowthAmount(self,elapsed_days,plant_time,deviation,amount)
+            #self.CalculateGrowthAmount(self,elapsed_days,growth_time,deviation,amount)
             if ready>0:
                 grown_amount_data.append([counter,name,ready,amount])
                 counter+=1
@@ -346,7 +346,7 @@ class HarvestManager:
         
     def start_harvest(self,field_index,save_file,foods_file):
         while True:
-            start_time = save_file["time_system"]["time"]
+            start_time = self.time_manager.get_total_hours(save_file)
             field=self.get_field(field_index,save_file)
             grown_amount_data,index_list=self.grown_field_table(foods_file,save_file,field_index)
             
@@ -380,7 +380,7 @@ class HarvestManager:
                 condition="another_crop"
             print("Field Being Harvested...")
                 
-            end_time = save_file["time_system"]["time"]
+            end_time = self.time_manager.get_total_hours(save_file)
             print(f"Elapsed Time:{end_time-start_time}")
             #Show harvested amount
             #Add harvested plants to inventory
@@ -662,7 +662,8 @@ class IrrigationManager:
             else:
                 return "main_menu"
     def irrigation_simulation(self,field,save_file,applied_water,using_energy,moisture_change,is_start_new):
-        now_time = save_file["time_system"]["time"]
+        now_day = save_file["time_system"]["day"]
+        now_hour = save_file["time_system"]["hour"]
         moisture=field["water"]
         clean_water=save_file["base_status"]["clean_water"]["current"]
         energy=save_file["player_condition"]["energy"]
@@ -673,7 +674,7 @@ class IrrigationManager:
             print(f">>> Starting Irrigation for Field {field_index}...")
             print("--------------------------------------------------------------------------------------------------")
         time.sleep(0.5)
-        print(f"[Clock: {now_time:02d}:00] [{bar}] Moisture: %{moisture:.1f} (+{moisture_change:.1f}%) | Water: -{applied_water:.1f}L | Tank: {clean_water:.1f}L | Energy: {energy} (-{using_energy})")
+        print(f"[Day {now_day} | {now_hour:02d}:00] [{bar}] Moisture: %{moisture:.1f} (+{moisture_change:.1f}%) | Water: -{applied_water:.1f}L | Tank: {clean_water:.1f}L | Energy: {energy} (-{using_energy})")
 
 
         
@@ -816,7 +817,8 @@ class FertilizeManager:
     #ACTIONS
 
     def fertilizing_simulation(self, field, save_file, applied_fertilizer, using_energy, fertility_change, is_start_new):
-        now_time = save_file["time_system"]["time"]
+        now_day = save_file["time_system"]["day"]
+        now_hour = save_file["time_system"]["hour"]
         fertility = field["fertility"]
         filled = int(fertility / 10)
         bar = "█" * filled + "░" * (10 - filled)
@@ -825,7 +827,9 @@ class FertilizeManager:
             print(f">>> Starting Fertilization for Field {field_index}...")
             print("--------------------------------------------------------------------------------------------------")
         time.sleep(0.5)
-        print(f"[Clock: {now_time:02d}:00] [{bar}] Fertility: %{fertility:.1f} (+{fertility_change:.1f}%) | Fertilizer: -{applied_fertilizer:.1f} units | Energy: {save_file['player_condition']['energy']} (-{using_energy})")
+        print(f"[Day {now_day} | {now_hour:02d}:00] [{bar}] Fertility: %{fertility:.1f} (+{fertility_change:.1f}%) | Fertilizer: -{applied_fertilizer:.1f} units | Energy: {save_file['player_condition']['energy']} (-{using_energy})")
+    
+    
     
     def apply_fertilizer(self, field, foods_file, save_file):
         total_fertilizer_need= self.calculate_field_total_fertilizer_need(field, foods_file)

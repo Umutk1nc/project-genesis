@@ -8,18 +8,19 @@ class GrowthManager:
         self.foods_file=self.save_manager.read_file(config.FOODS_PATH)
 
     def update_crops(self,save_file):
-        current_time=save_file["time_system"]["time"]
+        current_time = save_file["time_system"]["day"] * config.DAY_PERIOD + save_file["time_system"]["hour"]
         for field_index,field in enumerate(save_file["fields"]):
             for crop in field["crops"]:
                 if self.is_crop_day_passed(crop,current_time):
                     self.grow_crop(crop,field_index)
 
 
-    def is_crop_day_passed(self,crop,current_time):
-        crop_planted_time=current_time-crop.get("planted_time", 0)
-        if crop_planted_time>0 and crop_planted_time%config.DAY_PERIOD==0:
-            return True
-        return False
+
+    def is_crop_day_passed(self, crop, current_time):
+        planted_data = crop.get("planted_time", {"day": 0, "hour": 0})
+        planted_hours = planted_data["day"] * config.DAY_PERIOD + planted_data["hour"]
+        elapsed_hours = current_time - planted_hours
+        return elapsed_hours > 0 and elapsed_hours % config.DAY_PERIOD == 0
 
 
     def grow_crop(self,crop,field_index):
@@ -33,8 +34,8 @@ class GrowthManager:
 
     def calculate_newly_ready(self,crop):
         deviation=self.foods_file[crop["food"]]["deviation"]
-        min_growth_time=crop["plant_time"]-deviation
-        max_growth_time=crop["plant_time"]+deviation
+        min_growth_time=crop["growth_time"]-deviation
+        max_growth_time=crop["growth_time"]+deviation
         unripe=crop["amount"]-crop["ready"]
         if unripe<=0 or crop["elapsed_days"]<min_growth_time:
             return 0
