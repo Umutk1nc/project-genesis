@@ -1,7 +1,8 @@
 {
     "save_version": 2,
     "time_system": {
-        "time": 84,
+        "day":3,
+        "hour": 12,
         "day_loop": "Afternoon"
     },
     "player_condition": {
@@ -319,16 +320,24 @@
                 {
                     "food": "potato",
                     "amount": 10,
-                    "plant_time": 90,
+                    "growth_time": 90,
                     "elapsed_days": 0,
+                    "planted_time": {
+                        "day": 3,
+                        "hour": 12
+                    },                    
                     "ready": 0,
                     "hp": 100
                 },
                 {
                     "food": "lentil",
                     "amount": 10,
-                    "plant_time": 110,
+                    "growth_time": 110,
                     "elapsed_days": 0,
+                    "planted_time": {
+                        "day": 3,
+                        "hour": 12
+                    },                    
                     "ready": 0,
                     "hp": 100
                 }
@@ -343,8 +352,12 @@
                 {
                     "food": "rice",
                     "amount": 30,
-                    "plant_time": 150,
+                    "growth_time": 150,
                     "elapsed_days": 0,
+                    "planted_time": {
+                        "day": 3,
+                        "hour": 12
+                    },                    
                     "ready": 0,
                     "hp": 100
                 }
@@ -359,8 +372,12 @@
                 {
                     "food": "onion",
                     "amount": 10,
-                    "plant_time": 85,
+                    "growth_time": 85,
                     "elapsed_days": 0,
+                    "planted_time": {
+                        "day": 3,
+                        "hour": 12
+                    },
                     "ready": 0,
                     "hp": 100
                 }
