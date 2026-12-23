@@ -346,7 +346,7 @@ class HarvestManager:
         
     def start_harvest(self,field_index,save_file,foods_file):
         while True:
-            start_time = self.time_manager.get_total_hours(save_file)
+            start_time = self.general.get_total_hours(save_file["time_system"]["day"], save_file["time_system"]["hour"])
             field=self.get_field(field_index,save_file)
             grown_amount_data,index_list=self.grown_field_table(foods_file,save_file,field_index)
             
@@ -380,7 +380,7 @@ class HarvestManager:
                 condition="another_crop"
             print("Field Being Harvested...")
                 
-            end_time = self.time_manager.get_total_hours(save_file)
+            end_time = self.general.get_total_hours(save_file["time_system"]["day"], save_file["time_system"]["hour"])
             print(f"Elapsed Time:{end_time-start_time}")
             #Show harvested amount
             #Add harvested plants to inventory

@@ -1,6 +1,7 @@
 import os
 import json
 import random
+import config
 from tabulate import tabulate
 class Screen:
     def clear(self):
@@ -30,6 +31,9 @@ class General:
             if self.chance(probability):
                 ready +=1
         return ready
+
+    def get_total_hours(self,day,hour):
+        return day*config.DAY_PERIOD+hour
     
     
 

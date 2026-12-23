@@ -25,6 +25,3 @@ class TimeManager:
             save_file["time_system"]["hour"]=0
             save_file["time_system"]["day"]+=1
         self.time_loop(save_file)
-
-    def get_total_hours(self,save_file):#maybe to transfer helpers.py
-        return save_file["time_system"]["day"]*config.DAY_PERIOD+save_file["time_system"]["hour"]
