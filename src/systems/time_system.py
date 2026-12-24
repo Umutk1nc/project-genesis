@@ -1,9 +1,10 @@
 import config
+import growth_system
 
 
 class TimeManager:
     def __init__(self):
-        pass
+        self.growth_manager=growth_system.GrowthManager()
 
 
     def time_loop(self,save_file):
@@ -25,3 +26,4 @@ class TimeManager:
             save_file["time_system"]["hour"]=0
             save_file["time_system"]["day"]+=1
         self.time_loop(save_file)
+        self.growth_manager.update_crops(save_file)

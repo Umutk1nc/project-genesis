@@ -179,41 +179,8 @@ class HarvestManager:
         self.commands=helpers.Commands()
         self.time_manager=time_system.TimeManager()
         self.save_manager=helpers.SaveManager()
-    
-    def calculate_possibility(self,probability,amount):
-        counter=0
-        for i in range(amount):
-            ...
+
         
-    def calculate_growth_amount(self,elapsed_days,growth_time,deviation,amount):
-        max_growth_day=growth_time+deviation
-        min_growth_day=growth_time-deviation
-        if elapsed_days<min_growth_day:
-            return 0
-        elif elapsed_days>=max_growth_day:
-            return amount
-        else:
-            progress = (elapsed_days - min_growth_day) / (max_growth_day - min_growth_day)
-            #bell curve probability
-            progress=self.general.limit_value(progress,0,1)
-            probability=self.general.growth_curve()(progress)
-            return self.general.calculate_amount(amount,probability)
-        
-    def calculate_grown_plant(self,foods_file,save_file):
-        fields=save_file["fields"]
-        for field in fields:
-            crops=field["crops"]
-            for crop in crops:
-                deviation=foods_file[crop["food"]]["deviation"]
-                max_growth_day=crop["growth_time"]+deviation
-                min_growth_day=crop["growth_time"]-deviation
-                
-                if crop["elapsed_days"]<min_growth_day:
-                    continue
-                elif crop["elapsed_days"]<max_growth_day:
-                    crop["elapsed_days"]+1-min_growth_day
-                else:#rot
-                    ...
     
     def grown_field_table(self,foods_file,save_file,field_index):
         field=save_file["fields"][field_index]
