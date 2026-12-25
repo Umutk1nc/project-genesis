@@ -2,6 +2,18 @@
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-25
+### Added
+- `GrowthManager` (`growth_system.py`) to grow crops every 24 hours from `planted_time`
+- Connected `GrowthManager.update_crops` to `TimeManager.pass_hour`
+- `get_total_hours(day, hour)` helper in `helpers.General`
+
+### Changed
+- Replaced sigmoid `growth_curve` with smootherstep formula and removed `CURVE_CONSTANT`
+- Refactored `time_system` from `time` counter to `day`/`hour` and updated simulation clock format to `[Day X | HH:00]`
+- Renamed `plant_time` to `growth_time` and added `planted_time` in save files and agriculture system
+- Removed unused draft growth methods from `HarvestManager`
+
 ## [0.2.1] - 2026-12-01
 ### Added
 - `FertilizeManager` with single-field and all-fields fertilization flow
