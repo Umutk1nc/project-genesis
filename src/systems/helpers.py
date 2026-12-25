@@ -1,7 +1,6 @@
 import os
 import json
 import random
-import math
 import config
 from tabulate import tabulate
 class Screen:
@@ -19,8 +18,8 @@ class General:
         return foods_file[key][searching]
     
     
-    def growth_curve(self,progress):
-        return 1 / (1 + math.exp(-config.CURVE_CONSTANT * (progress - 0.5)))
+    def growth_curve(self,progress):#smotherstep curve
+        return ((6*progress**5)-(15*progress**4)+(10*progress**3))
         
     
     def chance(self,probability):
@@ -32,6 +31,9 @@ class General:
             if self.chance(probability):
                 ready +=1
         return ready
+
+    def get_total_hours(self,day,hour):
+        return day*config.DAY_PERIOD+hour
     
     
 
